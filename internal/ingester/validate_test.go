@@ -37,56 +37,56 @@ func TestValidateReading_InBoundsPassThrough(t *testing.T) {
 
 func TestValidateReading_OutOfBoundsDropped(t *testing.T) {
 	cases := []struct {
-		name      string
-		field     string
-		badVal    float64
-		setup     func(*types.WeatherReading)
-		getVal    func(*types.WeatherReading) float64
+		name   string
+		field  string
+		badVal float64
+		setup  func(*types.WeatherReading)
+		getVal func(*types.WeatherReading) float64
 	}{
 		{
-			name: "humidity zero (sensor failure floor)",
+			name:  "humidity zero (sensor failure floor)",
 			field: "humidity_pct", badVal: 0,
 			setup:  func(r *types.WeatherReading) { r.HumidityPct = 0 },
 			getVal: func(r *types.WeatherReading) float64 { return r.HumidityPct },
 		},
 		{
-			name: "temp below physical minimum",
+			name:  "temp below physical minimum",
 			field: "temp_c", badVal: -80,
 			setup:  func(r *types.WeatherReading) { r.TempC = -80 },
 			getVal: func(r *types.WeatherReading) float64 { return r.TempC },
 		},
 		{
-			name: "wind direction out of range",
+			name:  "wind direction out of range",
 			field: "wind_dir_deg", badVal: 400,
 			setup:  func(r *types.WeatherReading) { r.WindDirDeg = 400 },
 			getVal: func(r *types.WeatherReading) float64 { return r.WindDirDeg },
 		},
 		{
-			name: "pressure too low",
+			name:  "pressure too low",
 			field: "pressure_hpa", badVal: 500,
 			setup:  func(r *types.WeatherReading) { r.PressureHPa = 500 },
 			getVal: func(r *types.WeatherReading) float64 { return r.PressureHPa },
 		},
 		{
-			name: "indoor humidity zero",
+			name:  "indoor humidity zero",
 			field: "humidity_in_pct", badVal: 0,
 			setup:  func(r *types.WeatherReading) { r.HumidityInPct = 0 },
 			getVal: func(r *types.WeatherReading) float64 { return r.HumidityInPct },
 		},
 		{
-			name: "rain rate above physical maximum",
+			name:  "rain rate above physical maximum",
 			field: "rain_mm_hr", badVal: 9999,
 			setup:  func(r *types.WeatherReading) { r.RainMmHr = 9999 },
 			getVal: func(r *types.WeatherReading) float64 { return r.RainMmHr },
 		},
 		{
-			name: "uv index above maximum",
+			name:  "uv index above maximum",
 			field: "uv_index", badVal: 50,
 			setup:  func(r *types.WeatherReading) { r.UVIndex = 50 },
 			getVal: func(r *types.WeatherReading) float64 { return r.UVIndex },
 		},
 		{
-			name: "battery voltage too low",
+			name:  "battery voltage too low",
 			field: "battery_v", badVal: 0,
 			setup:  func(r *types.WeatherReading) { r.BatteryV = 0 },
 			getVal: func(r *types.WeatherReading) float64 { return r.BatteryV },

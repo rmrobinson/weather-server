@@ -431,7 +431,7 @@ func feelsLike(tempC, dewPointC, windSpeedMs float64) float64 {
 
 	case tempC >= 20:
 		// EC humidex. Vapour pressure (hPa) from Magnus via dew point.
-		e := 6.112 * math.Exp(17.67 * dewPointC / (dewPointC + 243.5))
+		e := 6.112 * math.Exp(17.67*dewPointC/(dewPointC+243.5))
 		h := tempC + (5.0/9.0)*(e-10.0)
 		if h < tempC {
 			return tempC // guard: humidex can't feel cooler than dry-bulb

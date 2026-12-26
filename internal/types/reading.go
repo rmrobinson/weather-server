@@ -10,7 +10,7 @@ type WeatherReading struct {
 	HumidityPct float64 `json:"humidity_pct"`
 
 	// Indoor conditions
-	TempInC      float64 `json:"temp_in_c"`
+	TempInC       float64 `json:"temp_in_c"`
 	HumidityInPct float64 `json:"humidity_in_pct"`
 
 	// Pressure
@@ -38,7 +38,7 @@ type WeatherReading struct {
 	// Solar / UV
 	UVIndex     float64 `json:"uv_index"`
 	SolarWm2    float64 `json:"solar_wm2"`
-	ClearSkyWm2 float64 `json:"clear_sky_wm2"`  // theoretical clear-sky GHI
+	ClearSkyWm2 float64 `json:"clear_sky_wm2"`   // theoretical clear-sky GHI
 	ClearSkyIdx float64 `json:"clear_sky_index"` // Kt = measured / clear-sky; -1 at night
 	CloudCovPct float64 `json:"cloud_cover_pct"` // 0–100 %; -1 when sun below horizon
 
@@ -47,8 +47,8 @@ type WeatherReading struct {
 	CapacitorV float64 `json:"capacitor_v"`
 
 	// Derived situational
-	Condition   string  `json:"condition"`    // DeriveCondition; never persisted to InfluxDB
-	FeelsLikeC  float64 `json:"feels_like_c"` // EC wind-chill / humidex; stored
+	Condition  string  `json:"condition"`    // DeriveCondition; never persisted to InfluxDB
+	FeelsLikeC float64 `json:"feels_like_c"` // EC wind-chill / humidex; stored
 
 	// ReceivedFields holds the InfluxDB field names that were actually set in
 	// this reading. Only fields present here are written to the store.

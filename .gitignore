@@ -7,5 +7,12 @@ config.yaml
 # Editor swap files
 *.swp
 
-# macOS
+# Agent memory and local agent config: never committed (scripts/check-tracked-files.sh)
+/memory/
+MEMORY.md
+.claude/
+CLAUDE.local.md
+
+# Local environment and OS files
+.env
 .DS_Store

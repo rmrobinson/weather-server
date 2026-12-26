@@ -12,10 +12,21 @@ Go service that ingests Ecowitt WS90/GW2000 data over MQTT, stores it in InfluxD
 ## Commands
 
 ```bash
-go build ./...
-go test ./...
+make build   # builds ./weatherd
+make test    # go test -race ./...
+make lint    # golangci-lint (config in .golangci.yml)
+make fmt     # apply gofmt
+make check   # everything CI runs, including govulncheck
 go run ./cmd/weather/ --config ./config.yaml
 ```
+
+## Git and Pull Requests
+
+- Work on a branch and merge through a GitHub pull request. `main` is protected: PRs are squash-merged only, the branch must be up to date, and the `CI` check must pass.
+- The PR title and body become the commit message on `main`. Keep subjects short, imperative, and capitalized.
+- Ask for explicit approval before running `git commit`.
+- Never commit agent memory or local agent config (`memory/`, `MEMORY.md`, `.claude/`, `CLAUDE.local.md`) or `.env` files. They are gitignored, and CI fails if any are tracked. Durable project knowledge belongs in this file or `docs/`.
+- `AGENTS.md` is the source of truth for agent guidance; `CLAUDE.md` only imports it.
 
 ## Notes
 
