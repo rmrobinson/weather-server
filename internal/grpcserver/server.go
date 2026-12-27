@@ -3,7 +3,6 @@ package grpcserver
 import (
 	"context"
 	"crypto/subtle"
-	"errors"
 	"time"
 
 	"github.com/google/uuid"
@@ -144,9 +143,6 @@ func (s *Server) QueryRainAccumulation(ctx context.Context, req *weatherv1.RainA
 
 	result, err := s.store.QueryRainAccumulation(ctx, start, endTime)
 	if err != nil {
-		if errors.Is(err, store.ErrRainReset) {
-			return nil, status.Error(codes.OutOfRange, err.Error())
-		}
 		s.logger.Error("query rain accumulation", zap.Error(err))
 		return nil, status.Errorf(codes.Internal, "query failed: %v", err)
 	}

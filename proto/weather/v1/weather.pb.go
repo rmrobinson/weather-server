@@ -455,7 +455,7 @@ func (x *RainAccumulationRequest) GetEnd() *timestamppb.Timestamp {
 
 type RainAccumulationResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Accumulated rainfall in mm (last rain_yearly_mm minus first over the range).
+	// Accumulated rainfall in mm (sum of increases in rain_yearly_mm over the range).
 	RainMm float64 `protobuf:"fixed64,1,opt,name=rain_mm,json=rainMm,proto3" json:"rain_mm,omitempty"`
 	// Timestamps of the actual first and last data points found.
 	ActualStart   *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=actual_start,json=actualStart,proto3" json:"actual_start,omitempty"`
