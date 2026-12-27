@@ -3,7 +3,7 @@ module github.com/rmrobinson/weather-server
 go 1.26.12
 
 require (
-	github.com/eclipse/paho.mqtt.golang v1.5.1
+	github.com/eclipse/paho.mqtt.golang v1.5.2
 	github.com/google/uuid v1.6.0
 	github.com/influxdata/influxdb-client-go/v2 v2.14.0
 	go.uber.org/zap v1.28.0
