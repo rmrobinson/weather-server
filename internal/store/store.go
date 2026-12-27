@@ -321,7 +321,7 @@ type RainAccumulationResult struct {
 
 // QueryRainAccumulation returns the total rainfall (mm) over [start, end] by
 // summing increases in rain_yearly_mm. It handles the counter's January 1st
-// reset and ignores glitches where it temporarily reads low. It returns nil if
+// reset and ignores glitches where it temporarily reads too low or high. It returns nil if
 // there is no data in the range.
 func (s *Store) QueryRainAccumulation(ctx context.Context, start, end time.Time) (*RainAccumulationResult, error) {
 	if end.IsZero() {
@@ -343,17 +343,17 @@ from(bucket: %q)
 	}
 	defer res.Close()
 
-	acc := rainAccumulator{start: start}
+	var readings []rainReading
 	for res.Next() {
 		rec := res.Record()
 		if v, ok := rec.Value().(float64); ok {
-			acc.add(rec.Time(), v)
+			readings = append(readings, rainReading{t: rec.Time().UTC(), mm: v})
 		}
 	}
 	if err := res.Err(); err != nil {
 		return nil, fmt.Errorf("read rain: %w", err)
 	}
-	return acc.result(), nil
+	return rainAccumulation(readings, start), nil
 }
 
 func (s *Store) CheckTaskHealth(ctx context.Context) (map[string]TaskHealth, error) {
