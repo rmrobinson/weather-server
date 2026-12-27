@@ -32,18 +32,30 @@ func New(h *hub.Hub, st *store.Store, logger *zap.Logger) *Server {
 
 func conditionToProto(c string) weatherv1.WeatherCondition {
 	switch c {
-	case "Sunny":         return weatherv1.WeatherCondition_WEATHER_CONDITION_SUNNY
-	case "Mostly Sunny":  return weatherv1.WeatherCondition_WEATHER_CONDITION_MOSTLY_SUNNY
-	case "Partly Cloudy": return weatherv1.WeatherCondition_WEATHER_CONDITION_PARTLY_CLOUDY
-	case "Mostly Cloudy": return weatherv1.WeatherCondition_WEATHER_CONDITION_MOSTLY_CLOUDY
-	case "Overcast":      return weatherv1.WeatherCondition_WEATHER_CONDITION_OVERCAST
-	case "Light Rain":    return weatherv1.WeatherCondition_WEATHER_CONDITION_LIGHT_RAIN
-	case "Rain":          return weatherv1.WeatherCondition_WEATHER_CONDITION_RAIN
-	case "Heavy Rain":    return weatherv1.WeatherCondition_WEATHER_CONDITION_HEAVY_RAIN
-	case "Freezing Rain": return weatherv1.WeatherCondition_WEATHER_CONDITION_FREEZING_RAIN
-	case "Snow":          return weatherv1.WeatherCondition_WEATHER_CONDITION_SNOW
-	case "Night":         return weatherv1.WeatherCondition_WEATHER_CONDITION_NIGHT
-	default:              return weatherv1.WeatherCondition_WEATHER_CONDITION_UNSPECIFIED
+	case "Sunny":
+		return weatherv1.WeatherCondition_WEATHER_CONDITION_SUNNY
+	case "Mostly Sunny":
+		return weatherv1.WeatherCondition_WEATHER_CONDITION_MOSTLY_SUNNY
+	case "Partly Cloudy":
+		return weatherv1.WeatherCondition_WEATHER_CONDITION_PARTLY_CLOUDY
+	case "Mostly Cloudy":
+		return weatherv1.WeatherCondition_WEATHER_CONDITION_MOSTLY_CLOUDY
+	case "Overcast":
+		return weatherv1.WeatherCondition_WEATHER_CONDITION_OVERCAST
+	case "Light Rain":
+		return weatherv1.WeatherCondition_WEATHER_CONDITION_LIGHT_RAIN
+	case "Rain":
+		return weatherv1.WeatherCondition_WEATHER_CONDITION_RAIN
+	case "Heavy Rain":
+		return weatherv1.WeatherCondition_WEATHER_CONDITION_HEAVY_RAIN
+	case "Freezing Rain":
+		return weatherv1.WeatherCondition_WEATHER_CONDITION_FREEZING_RAIN
+	case "Snow":
+		return weatherv1.WeatherCondition_WEATHER_CONDITION_SNOW
+	case "Night":
+		return weatherv1.WeatherCondition_WEATHER_CONDITION_NIGHT
+	default:
+		return weatherv1.WeatherCondition_WEATHER_CONDITION_UNSPECIFIED
 	}
 }
 
@@ -54,7 +66,7 @@ func toProto(r types.WeatherReading) *weatherv1.WeatherReading {
 		TempC:       r.TempC,
 		HumidityPct: r.HumidityPct,
 		// Indoor
-		TempInC:      r.TempInC,
+		TempInC:       r.TempInC,
 		HumidityInPct: r.HumidityInPct,
 		// Pressure
 		PressureHpa:    r.PressureHPa,
@@ -75,9 +87,9 @@ func toProto(r types.WeatherReading) *weatherv1.WeatherReading {
 		// Derived atmospheric
 		DewPointC: r.DewPointC,
 		// Solar / UV
-		UvIndex:   r.UVIndex,
-		SolarWm2:     r.SolarWm2,
-		ClearSkyWm2:  r.ClearSkyWm2,
+		UvIndex:       r.UVIndex,
+		SolarWm2:      r.SolarWm2,
+		ClearSkyWm2:   r.ClearSkyWm2,
 		ClearSkyIndex: r.ClearSkyIdx,
 		CloudCoverPct: r.CloudCovPct,
 		// Sensor health

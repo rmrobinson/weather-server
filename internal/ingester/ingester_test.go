@@ -274,11 +274,11 @@ func TestDebounce_TempRateOfChange_DropsSpike(t *testing.T) {
 
 func TestFeelsLike(t *testing.T) {
 	cases := []struct {
-		name          string
-		tempC, dewC   float64
-		windMs        float64
-		wantApprox    float64
-		toleranceC    float64
+		name        string
+		tempC, dewC float64
+		windMs      float64
+		wantApprox  float64
+		toleranceC  float64
 	}{
 		// Wind chill (T ≤ 0 °C, V > 4.8 km/h — EC published range).
 		// EC table: -10 °C, 20 km/h → -18 °C wind chill.
@@ -316,10 +316,10 @@ func TestFeelsLike(t *testing.T) {
 
 func TestDewPoint(t *testing.T) {
 	cases := []struct{ tempC, rh, wantDp float64 }{
-		{25, 60, 16.7},  // warm, moderate humidity
-		{0, 100, 0.0},   // freezing, saturated → dew point = air temp
-		{20, 50, 9.3},   // typical indoor conditions
-		{30, 90, 28.2},  // hot and humid
+		{25, 60, 16.7}, // warm, moderate humidity
+		{0, 100, 0.0},  // freezing, saturated → dew point = air temp
+		{20, 50, 9.3},  // typical indoor conditions
+		{30, 90, 28.2}, // hot and humid
 	}
 	for _, c := range cases {
 		got := dewPoint(c.tempC, c.rh)

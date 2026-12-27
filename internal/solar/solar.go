@@ -23,9 +23,10 @@ func ClearSkyGHI(lat, lon float64, unixUTC int64) float64 {
 // cloudPct is -1 to signal "not computable at night."
 //
 // Piecewise mapping per the Kasten-Czeplak breakpoints:
-//   Kt > 0.8         →  0–20 % cloud (clear)
-//   0.3 ≤ Kt ≤ 0.8  →  20–70 % cloud (partly cloudy)
-//   Kt < 0.3         →  70–100 % cloud (overcast)
+//
+//	Kt > 0.8         →  0–20 % cloud (clear)
+//	0.3 ≤ Kt ≤ 0.8  →  20–70 % cloud (partly cloudy)
+//	Kt < 0.3         →  70–100 % cloud (overcast)
 func CloudCover(measuredGHI, clearSkyGHI float64) (kt, cloudPct float64) {
 	if clearSkyGHI < 1.0 {
 		return 0, -1 // nighttime / sun below horizon

@@ -29,7 +29,7 @@ var fieldLimits = map[string]fieldBounds{
 	"wind_dir_deg":      {0, 360},
 
 	// Rain — floors are 0 (no rain is valid); ceilings are generous physical maxima
-	"rain_mm_hr":      {0, 500},   // highest recorded rate ~305 mm/hr
+	"rain_mm_hr":      {0, 500}, // highest recorded rate ~305 mm/hr
 	"rain_event_mm":   {0, 2000},
 	"rain_hourly_mm":  {0, 500},
 	"rain_daily_mm":   {0, 2000}, // highest ever single-day ~1825 mm

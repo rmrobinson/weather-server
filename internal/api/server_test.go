@@ -85,4 +85,3 @@ func TestHandleReadings_InvalidField(t *testing.T) {
 		t.Errorf("expected 400 for unknown field, got %d", rr.Code)
 	}
 }
-

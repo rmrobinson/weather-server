@@ -9,9 +9,9 @@ import (
 )
 
 type Config struct {
-	StationID string  `yaml:"station_id"`
-	Latitude  float64 `yaml:"latitude"`
-	Longitude float64 `yaml:"longitude"`
+	StationID string        `yaml:"station_id"`
+	Latitude  float64       `yaml:"latitude"`
+	Longitude float64       `yaml:"longitude"`
 	MQTT      MQTTConfig    `yaml:"mqtt"`
 	Ecowitt   EcowittConfig `yaml:"ecowitt"`
 	Influx    InfluxConfig  `yaml:"influx"`
