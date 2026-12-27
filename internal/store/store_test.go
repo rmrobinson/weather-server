@@ -102,12 +102,3 @@ func TestFluxTemplateSubstitution(t *testing.T) {
 		t.Errorf("flux substitution:\n  got  %q\n  want %q", got, want)
 	}
 }
-
-func TestErrRainReset_Sentinel(t *testing.T) {
-	if ErrRainReset == nil {
-		t.Error("ErrRainReset should not be nil")
-	}
-	if ErrRainReset.Error() == "" {
-		t.Error("ErrRainReset should have a non-empty message")
-	}
-}

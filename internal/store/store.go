@@ -3,7 +3,6 @@ package store
 import (
 	"context"
 	"embed"
-	"errors"
 	"fmt"
 	"io/fs"
 	"strings"
@@ -130,11 +129,6 @@ func (s *Store) ensureBucket(ctx context.Context, name string, retention time.Du
 	}
 	return nil
 }
-
-// ErrRainReset is returned by QueryRainAccumulation when the rain_yearly_mm
-// counter appears to have reset (i.e. the last value is less than the first),
-// which happens when the query window spans January 1st.
-var ErrRainReset = errors.New("rain accumulation data spans a yearly counter reset; split the query at the year boundary")
 
 // taskSchedule maps each embedded task name to the InfluxDB scheduler interval.
 var taskSchedule = map[string]string{
@@ -326,59 +320,40 @@ type RainAccumulationResult struct {
 }
 
 // QueryRainAccumulation returns the total rainfall (mm) over [start, end] by
-// computing last(rain_yearly_mm) - first(rain_yearly_mm) within the window.
+// summing increases in rain_yearly_mm. It handles the counter's January 1st
+// reset and ignores glitches where it temporarily reads low. It returns nil if
+// there is no data in the range.
 func (s *Store) QueryRainAccumulation(ctx context.Context, start, end time.Time) (*RainAccumulationResult, error) {
 	if end.IsZero() {
 		end = time.Now()
 	}
-	rangeClause := fmt.Sprintf("start: %s, stop: %s",
-		start.UTC().Format(time.RFC3339),
-		end.UTC().Format(time.RFC3339),
-	)
-	filter := fmt.Sprintf(`r._measurement == "weather" and r.station == %q and r._field == "rain_yearly_mm"`, s.stationID)
-
-	getEdge := func(fn string) (float64, time.Time, error) {
-		q := fmt.Sprintf(`
+	res, err := s.queryAPI.Query(ctx, fmt.Sprintf(`
 from(bucket: %q)
-  |> range(%s)
-  |> filter(fn: (r) => %s)
-  |> %s()
-`, s.cfg.BucketRaw, rangeClause, filter, fn)
-		res, err := s.queryAPI.Query(ctx, q)
-		if err != nil {
-			return 0, time.Time{}, err
-		}
-		defer res.Close()
-		if res.Next() {
-			rec := res.Record()
-			v, _ := rec.Value().(float64)
-			return v, rec.Time(), res.Err()
-		}
-		return 0, time.Time{}, res.Err()
+  |> range(start: %s, stop: %s)
+  |> filter(fn: (r) => r._measurement == "weather" and r.station == %q and r._field == "rain_yearly_mm")
+  |> keep(columns: ["_time", "_value"])
+`,
+		s.cfg.BucketRaw,
+		start.Add(-rainLookback).UTC().Format(time.RFC3339),
+		end.UTC().Format(time.RFC3339),
+		s.stationID,
+	))
+	if err != nil {
+		return nil, fmt.Errorf("query rain: %w", err)
 	}
+	defer res.Close()
 
-	firstVal, firstTime, err := getEdge("first")
-	if err != nil {
-		return nil, fmt.Errorf("query first: %w", err)
+	acc := rainAccumulator{start: start}
+	for res.Next() {
+		rec := res.Record()
+		if v, ok := rec.Value().(float64); ok {
+			acc.add(rec.Time(), v)
+		}
 	}
-	lastVal, lastTime, err := getEdge("last")
-	if err != nil {
-		return nil, fmt.Errorf("query last: %w", err)
+	if err := res.Err(); err != nil {
+		return nil, fmt.Errorf("read rain: %w", err)
 	}
-	if firstTime.IsZero() {
-		return nil, nil // no data in range
-	}
-	rainMm := lastVal - firstVal
-	if rainMm < 0 {
-		// rain_yearly_mm resets to 0 on January 1st; a negative difference
-		// means the query window straddles the reset and the result is meaningless.
-		return nil, ErrRainReset
-	}
-	return &RainAccumulationResult{
-		RainMm:      rainMm,
-		ActualStart: firstTime,
-		ActualEnd:   lastTime,
-	}, nil
+	return acc.result(), nil
 }
 
 func (s *Store) CheckTaskHealth(ctx context.Context) (map[string]TaskHealth, error) {

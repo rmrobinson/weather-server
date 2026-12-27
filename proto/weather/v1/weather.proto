@@ -67,7 +67,7 @@ message RainAccumulationRequest {
 }
 
 message RainAccumulationResponse {
-  // Accumulated rainfall in mm (last rain_yearly_mm minus first over the range).
+  // Accumulated rainfall in mm (sum of increases in rain_yearly_mm over the range).
   double rain_mm = 1;
   // Timestamps of the actual first and last data points found.
   google.protobuf.Timestamp actual_start = 2;
